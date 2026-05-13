@@ -1,0 +1,19 @@
+<div class="banner" style="background-image: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url(<%= @pokemon_center.banner_url %>);">
+  <div class="container">
+    <h1><%= @pokemon_center.name %></h1>
+    <%= link_to "Catch a Pokemon", new_pokemon_center_pokemon_path(@pokemon_center), class: "btn btn-warning mt-3"  %>
+  </div>
+</div>
+<div class="container">
+  <div class="cards my-5">
+    <%# TODO: display pokemon here %>
+    <% @pokemon_center.pokemons.each do |pokemon| %>
+      <div class="card-category" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(<%= pokemon.image_url %>)">
+        <%= pokemon.name %>
+        <%= link_to pokemon_path(pokemon), class: 'card-remove-link', data: { turbo_method: :delete, turbo_confirm: "Destroy the #{pokemon.name}?" } do %>
+          <i class="fa-solid fa-skull"></i>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

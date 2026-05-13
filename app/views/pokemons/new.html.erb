@@ -1,0 +1,9 @@
+<div class="container">
+  <h1>Catch a Pokemon</h1>
+  <%= simple_form_for [@pokemon_center, @pokemon] do |f| %>
+    <%= f.input :name %>
+    <%= f.input :element %>
+    <%= f.input :image_url %>
+    <%= f.submit "Catch", class: 'btn btn-warning mt-3' %>
+  <% end %>
+</div>
